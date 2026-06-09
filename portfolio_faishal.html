@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Muhammad Faishal Makarim — Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+  * { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: #020817; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+  .glow-indigo { box-shadow: 0 0 60px rgba(99,102,241,0.15); }
+  .glow-emerald { box-shadow: 0 0 60px rgba(52,211,153,0.1); }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  @keyframes pulse-slow { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  @keyframes slide-up { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fade-in { from{opacity:0} to{opacity:1} }
+  .animate-float { animation: float 4s ease-in-out infinite; }
+  .animate-pulse-slow { animation: pulse-slow 2s ease-in-out infinite; }
+  .animate-slide-up { animation: slide-up 0.6s ease forwards; }
+  .animate-fade-in { animation: fade-in 0.4s ease forwards; }
+  .bg-orb-1 { position:fixed;top:0;left:25%;width:600px;height:600px;background:radial-gradient(circle,rgba(99,102,241,0.12) 0%,transparent 70%);border-radius:50%;pointer-events:none;z-index:0; }
+  .bg-orb-2 { position:fixed;bottom:10%;right:15%;width:500px;height:500px;background:radial-gradient(circle,rgba(52,211,153,0.07) 0%,transparent 70%);border-radius:50%;pointer-events:none;z-index:0; }
+  .bg-orb-3 { position:fixed;top:60%;left:5%;width:400px;height:400px;background:radial-gradient(circle,rgba(139,92,246,0.08) 0%,transparent 70%);border-radius:50%;pointer-events:none;z-index:0; }
+  .card-hover { transition: all 0.3s ease; }
+  .card-hover:hover { transform: translateY(-4px); border-color: rgba(99,102,241,0.4) !important; box-shadow: 0 20px 40px rgba(99,102,241,0.08); }
+  .tag-indigo { background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);color:#a5b4fc; }
+  .tag-emerald { background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.2);color:#6ee7b7; }
+  .tag-violet { background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);color:#c4b5fd; }
+  .tag-slate { background:rgba(148,163,184,0.08);border:1px solid rgba(148,163,184,0.15);color:#94a3b8; }
+  .gradient-text { background: linear-gradient(135deg, #818cf8, #a78bfa, #34d399); -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+  .nav-link { position:relative; transition:color 0.2s; }
+  .nav-link::after { content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:linear-gradient(90deg,#818cf8,#34d399);transition:width 0.3s; }
+  .nav-link:hover::after { width:100%; }
+  .timeline-dot-work { background:#6366f1; box-shadow:0 0 0 4px #020817, 0 0 0 6px rgba(99,102,241,0.3); }
+  .timeline-dot-org { background:#10b981; box-shadow:0 0 0 4px #020817, 0 0 0 6px rgba(16,185,129,0.3); }
+  .section-badge { background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);color:#a5b4fc; }
+  .btn-primary { background:linear-gradient(135deg,#6366f1,#4f46e5);transition:all 0.3s;box-shadow:0 4px 20px rgba(99,102,241,0.25); }
+  .btn-primary:hover { transform:translateY(-1px);box-shadow:0 8px 30px rgba(99,102,241,0.4); }
+  .btn-secondary { background:rgba(30,41,59,0.8);border:1px solid rgba(51,65,85,0.8);transition:all 0.3s; }
+  .btn-secondary:hover { border-color:rgba(99,102,241,0.5);background:rgba(30,41,59,1); }
+  .stat-card { background:rgba(15,23,42,0.8);border:1px solid rgba(51,65,85,0.5); }
+  .filter-btn { transition:all 0.2s; }
+  .filter-btn.active { background:#4f46e5;color:white;box-shadow:0 4px 12px rgba(79,70,229,0.3); }
+  .filter-btn:not(.active) { background:rgba(15,23,42,0.6);border:1px solid rgba(51,65,85,0.6);color:#94a3b8; }
+  .filter-btn:not(.active):hover { color:white;border-color:rgba(99,102,241,0.4); }
+  .cert-card { background:rgba(15,23,42,0.8);border:1px solid rgba(51,65,85,0.4); }
+  .skill-bar-track { background:rgba(30,41,59,0.8);border-radius:99px;height:6px;overflow:hidden; }
+  .skill-bar-fill { height:100%;border-radius:99px;background:linear-gradient(90deg,#6366f1,#34d399); }
+  .contact-input { background:rgba(2,8,23,0.8);border:1px solid rgba(51,65,85,0.6);color:#e2e8f0;transition:border-color 0.2s; }
+  .contact-input:focus { outline:none;border-color:#6366f1; }
+  .contact-input::placeholder { color:#475569; }
+  .hero-badge { background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.25); }
+  .mobile-menu { display:none; }
+  .mobile-menu.open { display:flex; }
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:#020817; }
+  ::-webkit-scrollbar-thumb { background:#334155;border-radius:3px; }
+  ::-webkit-scrollbar-thumb:hover { background:#4f46e5; }
+  .project-card { display:none; }
+  .project-card.visible { display:flex; }
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased">
+
+<!-- BG ORBS -->
+<div class="bg-orb-1"></div>
+<div class="bg-orb-2"></div>
+<div class="bg-orb-3"></div>
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-50 backdrop-blur-xl" style="background:rgba(2,8,23,0.85);border-bottom:1px solid rgba(30,41,59,0.8)">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+    <a href="#hero" class="flex items-center gap-2.5 group">
+      <div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-slate-950 text-lg transition-transform group-hover:scale-105" style="background:linear-gradient(135deg,#818cf8,#34d399)">∑</div>
+      <span class="font-mono font-bold text-base tracking-widest" style="background:linear-gradient(90deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">FAISHAL.M</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+      <a href="#about" class="nav-link hover:text-white">Tentang</a>
+      <a href="#projects" class="nav-link hover:text-white">Proyek</a>
+      <a href="#experience" class="nav-link hover:text-white">Pengalaman</a>
+      <a href="#certifications" class="nav-link hover:text-white">Sertifikasi</a>
+      <a href="#contact" class="px-4 py-2 rounded-lg text-white text-xs font-semibold btn-primary">Hubungi Saya</a>
+    </nav>
+    <button onclick="toggleMenu()" class="md:hidden text-slate-400 hover:text-white" aria-label="Menu">
+      <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="mobile-menu md:hidden flex-col px-4 pb-4 gap-3 text-sm text-slate-400" style="border-top:1px solid rgba(30,41,59,0.6)">
+    <a href="#about" onclick="toggleMenu()" class="pt-3 hover:text-white">Tentang</a>
+    <a href="#projects" onclick="toggleMenu()" class="hover:text-white">Proyek</a>
+    <a href="#experience" onclick="toggleMenu()" class="hover:text-white">Pengalaman</a>
+    <a href="#certifications" onclick="toggleMenu()" class="hover:text-white">Sertifikasi</a>
+    <a href="#contact" onclick="toggleMenu()" class="mt-1 px-4 py-2.5 rounded-lg text-center text-white text-xs font-semibold btn-primary">Hubungi Saya</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="relative pt-24 pb-28 md:py-40 overflow-hidden z-10">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-8">
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full hero-badge text-indigo-300 text-xs font-semibold tracking-widest uppercase animate-slide-up">
+      <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse-slow"></span>
+      Available for Careers &amp; Collaborations
+    </div>
+    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tight leading-none text-white animate-slide-up" style="animation-delay:0.1s">
+      Muhammad<br/>
+      <span class="gradient-text">Faishal Makarim</span>
+    </h1>
+    <p class="text-base sm:text-lg text-slate-400 max-w-xl mx-auto font-medium animate-slide-up" style="animation-delay:0.2s">
+      Mahasiswa Akhir Matematika ITS &nbsp;·&nbsp; Data Science &amp; AI Enthusiast
+    </p>
+    <p class="text-sm text-slate-500 max-w-2xl mx-auto leading-relaxed animate-slide-up" style="animation-delay:0.25s">
+      Berpengalaman dalam analisis data, machine learning, dan pemodelan algoritmik. 
+    </p>
+
+    <!-- Stats -->
+    <div class="flex flex-wrap justify-center gap-4 pt-2 animate-slide-up" style="animation-delay:0.3s">
+      <div class="stat-card rounded-2xl px-6 py-4 text-center">
+        <div class="text-2xl font-black text-indigo-400">3+</div>
+        <div class="text-xs text-slate-500 mt-0.5">Proyek ML/AI</div>
+      </div>
+      <div class="stat-card rounded-2xl px-6 py-4 text-center">
+        <div class="text-2xl font-black text-emerald-400">50+</div>
+        <div class="text-xs text-slate-500 mt-0.5">Siswa Dibimbing</div>
+      </div>
+      <div class="stat-card rounded-2xl px-6 py-4 text-center">
+        <div class="text-2xl font-black text-violet-400">74</div>
+        <div class="text-xs text-slate-500 mt-0.5">Program Dikelola</div>
+      </div>
+  
+    </div>
+
+    <!-- CTAs -->
+    <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2 animate-slide-up" style="animation-delay:0.35s">
+      <a href="#projects" class="px-8 py-3.5 rounded-xl text-sm font-semibold text-white btn-primary flex items-center justify-center gap-2">
+        Lihat Proyek
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </a>
+      <a href="mailto:faishalmakarim123@gmail.com" class="px-8 py-3.5 rounded-xl text-sm font-semibold text-slate-300 btn-secondary flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        faishalmakarim123@gmail.com
+      </a>
+    </div>
+
+    <!-- Social links -->
+    <div class="flex justify-center gap-6 pt-2 animate-slide-up" style="animation-delay:0.4s">
+      <a href="https://linkedin.com/in/muhammadfaishalmakarim" target="_blank" class="flex items-center gap-2 text-xs text-slate-500 hover:text-indigo-400 transition-colors">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        LinkedIn
+      </a>
+      <a href="tel:+6285743871766" class="flex items-center gap-2 text-xs text-slate-500 hover:text-emerald-400 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        +62 857-4387-1766
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-20 z-10 relative" style="border-top:1px solid rgba(30,41,59,0.5)">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+
+      <!-- Left: Education + Skills -->
+      <div class="space-y-6">
+        <!-- Education card -->
+        <div class="rounded-2xl p-6 relative overflow-hidden card-hover" style="background:rgba(15,23,42,0.8);border:1px solid rgba(51,65,85,0.5)">
+          <div class="absolute top-0 right-0 w-40 h-40 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(99,102,241,0.1) 0%,transparent 70%)"></div>
+          <div class="flex items-center gap-2 mb-5">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(99,102,241,0.1)">
+              <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-white">Pendidikan</h3>
+          </div>
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="font-bold text-slate-100">S1 Matematika</p>
+              <p class="text-sm text-slate-400 mt-0.5">Institut Teknologi Sepuluh Nopember (ITS)</p>
+              <p class="text-xs text-slate-500 mt-1">Surabaya, Jawa Timur</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg tag-indigo">2022 – Sekarang</span>
+          </div>
+          <div class="mt-4 pt-4 flex items-center gap-2" style="border-top:1px solid rgba(51,65,85,0.4)">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse-slow"></span>
+            <span class="text-xs text-amber-400 font-medium">🏆 Penerima Outstanding Student Award 2024</span>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="rounded-2xl p-6" style="background:rgba(15,23,42,0.8);border:1px solid rgba(51,65,85,0.5)">
+          <h3 class="text-base font-bold text-white mb-5 flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            Kompetensi Teknis
+          </h3>
+          <div class="space-y-5">
+            <div>
+              <p class="text-xs font-semibold text-indigo-300 mb-2 uppercase tracking-wider">Pemrograman</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-xs px-2.5 py-1 rounded-md tag-indigo font-mono">Python</span>
+                <span class="text-xs px-2.5 py-1 rounded-md tag-indigo font-mono">SQL</span>
+                <span class="text-xs px-2.5 py-1 rounded-md tag-indigo font-mono">R</span>
+                <span class="text-xs px-2.5 py-1 rounded-md tag-indigo font-mono">Java</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-emerald-300 mb-2 uppercase tracking-wider">Visualisasi Data</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-xs px-2.5 py-1 rounded-md tag-emerald font-mono">Tableau</span>
+                <span class="text-xs px-2.5 py-1 rounded-md tag-emerald font-mono">Power BI</span>
+                <span class="text-xs px-2.5 py-1 rounded-md tag-emerald font-mono">Streamlit</span>
+                <span class="text-xs px-2.5 py-1 rounded-md tag-emerald font-mono">Matplotlib</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-violet-300 mb-2 uppercase tracking-wider">Pemodelan & ML</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="text-xs px-2.5 py-1 rounded-md tag-violet font-mono">Machine Learning</span>
+                <span class="text-xs px-2.5 py-1 rounded-md tag-violet font-mono">Deep Learning</span>
+                <span class="text-xs px-2.5 py-1 rounded-md tag-violet font-mono">SVR</span>
+                <span class="text-xs px-2.5 py-1 rounded-md tag-violet font-mono">Fuzzy Logic</span>
+                <span class="text-xs px-2.5 py-1 rounded-md tag-violet font-mono">LLM Integration</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: About text -->
+      <div class="space-y-6">
+        <div>
+          <span class="text-xs font-semibold tracking-widest uppercase section-badge px-3 py-1.5 rounded-full">Tentang Saya</span>
+         
+
+          <p class="text-slate-400 leading-relaxed text-sm">
+            Mahasiswa tingkat akhir Program Studi Matematika di Institut Teknologi Sepuluh Nopember (ITS) dengan fondasi yang kuat dalam analisis data, machine learning, dan pemodelan algoritmik. Berpengalaman dalam mengolah dataset yang kompleks menjadi insight bisnis yang dapat ditindaklanjuti serta menyampaikan hasil analisis kepada pemangku kepentingan teknis maupun nonteknis.
+          </p>
+          <p class="text-slate-400 leading-relaxed text-sm mt-3">
+            Memiliki motivasi tinggi untuk memperdalam keahlian dalam pengambilan keputusan berbasis data dan pemecahan masalah komputasional, khususnya dalam lingkungan yang kolaboratif dan berskala internasional.
+          </p>
+        </div>
+
+        <!-- Key metrics
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-xl p-4" style="background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.15)">
+            <div class="text-xl font-black text-indigo-400">96%</div>
+            <div class="text-xs text-slate-500 mt-0.5">Pencapaian Visi Organisasi</div>
+          </div>
+          <div class="rounded-xl p-4" style="background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.15)">
+            <div class="text-xl font-black text-emerald-400">100%</div>
+            <div class="text-xs text-slate-500 mt-0.5">Adopsi Tim Operasional</div>
+          </div>
+          <div class="rounded-xl p-4" style="background:rgba(139,92,246,0.06);border:1px solid rgba(139,92,246,0.15)">
+            <div class="text-xl font-black text-violet-400">285.12</div>
+            <div class="text-xs text-slate-500 mt-0.5">MSE Prediksi Temperatur</div>
+          </div>
+          <div class="rounded-xl p-4" style="background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.15)">
+            <div class="text-xl font-black text-amber-400">0.0012</div>
+            <div class="text-xs text-slate-500 mt-0.5">MSE Prediksi Getaran</div> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-20 z-10 relative" style="border-top:1px solid rgba(30,41,59,0.5)">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12 space-y-4">
+      <span class="text-xs font-semibold tracking-widest uppercase section-badge px-3 py-1.5 rounded-full">Portofolio</span>
+      <h2 class="text-3xl sm:text-4xl font-black text-white">Proyek Pilihan</h2>
+      <p class="text-slate-500 text-sm max-w-md mx-auto">Koleksi proyek data science dan AI yang telah dikerjakan</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="flex flex-wrap justify-center gap-2 mb-10">
+      <button onclick="filterProjects('All')" class="filter-btn active px-4 py-2 rounded-lg text-xs font-semibold" data-filter="All">Semua</button>
+      <button onclick="filterProjects('AI & NLP')" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold" data-filter="AI & NLP">AI &amp; NLP</button>
+      <button onclick="filterProjects('Machine Learning')" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold" data-filter="Machine Learning">Machine Learning</button>
+      <button onclick="filterProjects('Mathematical Modeling')" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold" data-filter="Mathematical Modeling">Mathematical Modeling</button>
+    </div>
+
+    <!-- Project Cards -->
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Card 1: AI Agent -->
+      <div class="project-card visible flex-col justify-between rounded-2xl p-6 card-hover" style="background:rgba(15,23,42,0.8);border:1px solid rgba(51,65,85,0.5)" data-cat="AI & NLP">
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] px-2.5 py-1 rounded-md tag-indigo font-mono uppercase tracking-wider">AI &amp; NLP</span>
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(99,102,241,0.1)">
+              <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-white group-hover:text-indigo-300">AI Agent — Hospital Call Classification System</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Mengembangkan AI Agent untuk mengklasifikasikan percakapan telepon rumah sakit ke dalam kategori layanan yang relevan, meningkatkan efisiensi penanganan panggilan.</p>
+          <ul class="space-y-1.5 pt-2" style="border-top:1px solid rgba(51,65,85,0.4)">
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span>Automated pipeline untuk pemrosesan data panggilan suara</li>
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span>Structured insights real-time untuk peningkatan kualitas customer service</li>
+          </ul>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-5">
+          <span class="text-[10px] px-2 py-0.5 rounded tag-slate font-mono">#AI Agent</span>
+          <span class="text-[10px] px-2 py-0.5 rounded tag-slate font-mono">#NLP</span>
+          <span class="text-[10px] px-2 py-0.5 rounded tag-slate font-mono">#Python</span>
+          <span class="text-[10px] px-2 py-0.5 rounded tag-slate font-mono">#LLM</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Predictive Maintenance -->
+      <div class="project-card visible flex-col justify-between rounded-2xl p-6 card-hover" style="background:rgba(15,23,42,0.8);border:1px solid rgba(51,65,85,0.5)" data-cat="Machine Learning">
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] px-2.5 py-1 rounded-md tag-emerald font-mono uppercase tracking-wider">Machine Learning</span>
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(52,211,153,0.1)">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-white">Predictive Maintenance — Large Induction Motors</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Model machine learning untuk memantau kondisi motor induksi pada industri minyak dan gas, memprediksi kegagalan mesin sebelum terjadi kerusakan fatal.</p>
+          <ul class="space-y-1.5 pt-2" style="border-top:1px solid rgba(51,65,85,0.4)">
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span>MSE 285.12 (temperatur) dan 0.0012 (getaran)</li>
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span>Kolaborasi dengan mahasiswa internasional (cross-cultural)</li>
+          </ul>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-5">
+          <span class="text-[10px] px-2 py-0.5 rounded tag-slate font-mono">#ML</span>
+          <span class="text-[10px] px-2 py-0.5 rounded tag-slate font-mono">#Python</span>
+          <span class="text-[10px] px-2 py-0.5 rounded tag-slate font-mono">#IoT</span>
+          <span class="text-[10px] px-2 py-0.5 rounded tag-slate font-mono">#Oil&Gas</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Free Lime SVR -->
+      <div class="project-card visible flex-col justify-between rounded-2xl p-6 card-hover" style="background:rgba(15,23,42,0.8);border:1px solid rgba(51,65,85,0.5)" data-cat="Mathematical Modeling">
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] px-2.5 py-1 rounded-md tag-violet font-mono uppercase tracking-wider">Mathematical Modeling</span>
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(139,92,246,0.1)">
+              <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+            </div>
+          </div>
+          <h3 class="text-base font-bold text-white">Free Lime Prediction — SVR &amp; Fuzzy Logic</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Sistem prediksi kandungan Free Lime pada proses pembuatan semen menggunakan SVR dan penentuan kategori kualitas dengan Fuzzy Logic.</p>
+          <ul class="space-y-1.5 pt-2" style="border-top:1px solid rgba(51,65,85,0.4)">
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span>Akurasi prediksi mencapai <strong class="text-white">99.74%</strong></li>
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-emerald-400 mt-0.5 flex-shrink-0">✓</span>Dashboard interaktif multi-fitur sebagai decision support</li>
+          </ul>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-5">
+          <span class="text-[10px] px-2 py-0.5 rounded tag-slate font-mono">#SVR</span>
+          <span class="text-[10px] px-2 py-0.5 rounded tag-slate font-mono">#FuzzyLogic</span>
+          <span class="text-[10px] px-2 py-0.5 rounded tag-slate font-mono">#Dashboard</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE TIMELINE -->
+<section id="experience" class="py-20 z-10 relative" style="border-top:1px solid rgba(30,41,59,0.5);background:rgba(15,23,42,0.3)">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12 space-y-4">
+      <span class="text-xs font-semibold tracking-widest uppercase section-badge px-3 py-1.5 rounded-full">Riwayat</span>
+      <h2 class="text-3xl sm:text-4xl font-black text-white">Pengalaman Profesional &amp; Kepemimpinan</h2>
+    </div>
+
+    <!-- Tab -->
+    <div class="flex justify-center mb-10">
+      <div class="p-1 rounded-xl inline-flex gap-1" style="background:rgba(15,23,42,0.8);border:1px solid rgba(51,65,85,0.5)">
+        <button onclick="switchTab('work')" id="tab-work" class="px-5 py-2 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white">Pengalaman Kerja</button>
+        <button onclick="switchTab('org')" id="tab-org" class="px-5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">Pengalaman Organisasi</button>
+      </div>
+    </div>
+
+    <!-- Work Tab -->
+    <div id="panel-work" class="max-w-3xl mx-auto relative pl-6 md:pl-10 space-y-10" style="border-left:1px solid rgba(51,65,85,0.6)">
+
+      <div class="relative group">
+        <div class="absolute -left-[27px] md:-left-[35px] top-2 w-5 h-5 rounded-full timeline-dot-work transition-all"></div>
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">Data Analyst Intern</h3>
+              <p class="text-sm text-slate-400">PT Solusi Bangun Indonesia, Tbk (SIG Group)</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg tag-indigo self-start">Jul – Agu 2025</span>
+          </div>
+          <ul class="space-y-2">
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-indigo-400 mt-0.5">•</span>Membangun dashboard prediktif berbasis FCaOX.</li>
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-indigo-400 mt-0.5">•</span>Menjembatani komunikasi teknis dan manajemen lintas divisi melalui visualisasi insight.</li>
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-indigo-400 mt-0.5">•</span>Menghasilkan rekomendasi berbasis data untuk efisiensi proses pembakaran semen (kiln), mendukung quality control produksi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="relative group">
+        <div class="absolute -left-[27px] md:-left-[35px] top-2 w-5 h-5 rounded-full timeline-dot-work transition-all"></div>
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">Master Teacher of Mathematics (Freelance)</h3>
+              <p class="text-sm text-slate-400">Ruangguru</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg tag-indigo self-start">Agu 2025 – Sekarang</span>
+          </div>
+          <ul class="space-y-2">
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-indigo-400 mt-0.5">•</span>Mengembangkan rencana instruksional matematika terstruktur selaras kurikulum nasional.</li>
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-indigo-400 mt-0.5">•</span>Bimbingan akademis intensif kepada 50+ siswa di berbagai jenjang belajar.</li>
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-indigo-400 mt-0.5">•</span>Menyusun dan mengevaluasi asesmen berkala untuk melacak perkembangan belajar siswa secara analitis.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Org Tab -->
+    <div id="panel-org" class="max-w-3xl mx-auto relative pl-6 md:pl-10 space-y-10 hidden" style="border-left:1px solid rgba(51,65,85,0.6)">
+
+      <div class="relative group">
+        <div class="absolute -left-[27px] md:-left-[35px] top-2 w-5 h-5 rounded-full timeline-dot-org transition-all"></div>
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-white group-hover:text-emerald-300 transition-colors">Chairman (Ketua Umum)</h3>
+              <p class="text-sm text-slate-400">Mathematics Student Association — HIMATIKA ITS</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg tag-emerald self-start">Feb 2025 – Jan 2026</span>
+          </div>
+          <ul class="space-y-2">
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-emerald-400 mt-0.5">•</span>Mengarahkan program strategis organisasi dengan tingkat pencapaian visi utama 96%.</li>
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-emerald-400 mt-0.5">•</span>Mengkoordinasi dan mengawasi 74 program kerja internal dan eksternal skala regional/nasional.</li>
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-emerald-400 mt-0.5">•</span>Berkolaborasi dengan Departemen Matematika ITS dalam Perayaan Dies Natalis ke-60.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="relative group">
+        <div class="absolute -left-[27px] md:-left-[35px] top-2 w-5 h-5 rounded-full timeline-dot-org transition-all"></div>
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-white group-hover:text-emerald-300 transition-colors">Chairman (Ketua Umum)</h3>
+              <p class="text-sm text-slate-400">Islamic Mathematics Study Institute — LDKM ITS</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg tag-emerald self-start">Des 2023 – Des 2024</span>
+          </div>
+          <ul class="space-y-2">
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-emerald-400 mt-0.5">•</span>Memimpin program strategis dengan tingkat ketercapaian visi 77.41%.</li>
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-emerald-400 mt-0.5">•</span>Mengelola 36 program kerja bernilai sosial dan akademis secara end-to-end.</li>
+            <li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-emerald-400 mt-0.5">•</span>Meraih Juara Umum dalam kompetisi tahunan tingkat ITS.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="py-20 z-10 relative" style="border-top:1px solid rgba(30,41,59,0.5)">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12 space-y-4">
+      <span class="text-xs font-semibold tracking-widest uppercase section-badge px-3 py-1.5 rounded-full">Sertifikasi</span>
+      <h2 class="text-3xl sm:text-4xl font-black text-white">Pelatihan &amp; Sertifikasi</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <div class="cert-card rounded-2xl p-6 flex flex-col justify-between card-hover">
+        <div class="space-y-4">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(99,102,241,0.05));border:1px solid rgba(99,102,241,0.2)">
+            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-sm leading-snug">Google Data Analytics Professional Certificate</h4>
+            <p class="text-xs text-indigo-400 font-medium mt-1">Google via Coursera</p>
+          </div>
+        </div>
+        <div class="mt-4 pt-4 text-xs text-slate-500 font-mono leading-relaxed" style="border-top:1px solid rgba(51,65,85,0.4)">
+          Data Preparation · Cleaning · Analysis · Visualization · R · SQL · Tableau
+        </div>
+      </div>
+
+      <div class="cert-card rounded-2xl p-6 flex flex-col justify-between card-hover">
+        <div class="space-y-4">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(52,211,153,0.2),rgba(52,211,153,0.05));border:1px solid rgba(52,211,153,0.2)">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2"/></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-sm leading-snug">Beginner Explore Machine Learning</h4>
+            <p class="text-xs text-emerald-400 font-medium mt-1">GDSC UIN Jakarta</p>
+          </div>
+        </div>
+        <div class="mt-4 pt-4 text-xs text-slate-500 font-mono leading-relaxed" style="border-top:1px solid rgba(51,65,85,0.4)">
+          ML Fundamentals · Linear Regression · Classification Algorithms
+        </div>
+      </div>
+
+      <div class="cert-card rounded-2xl p-6 flex flex-col justify-between card-hover">
+        <div class="space-y-4">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,rgba(139,92,246,0.2),rgba(139,92,246,0.05));border:1px solid rgba(139,92,246,0.2)">
+            <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-sm leading-snug">Data — AI Agent for Data Analysis</h4>
+            <p class="text-xs text-violet-400 font-medium mt-1">AI Specialist Academy</p>
+          </div>
+        </div>
+        <div class="mt-4 pt-4 text-xs text-slate-500 font-mono leading-relaxed" style="border-top:1px solid rgba(51,65,85,0.4)">
+          AI Agent Workflows · Automated Analysis · Workflow Integration
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 z-10 relative" style="border-top:1px solid rgba(30,41,59,0.5);background:rgba(15,23,42,0.3)">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+
+      <!-- Left -->
+      <div class="lg:col-span-2 space-y-6">
+        <div>
+          <span class="text-xs font-semibold tracking-widest uppercase section-badge px-3 py-1.5 rounded-full">Kontak</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-4 mb-3">Let's Connect</h2>
+          <p class="text-slate-500 text-sm leading-relaxed">Terbuka untuk peluang karir, kolaborasi proyek, atau sekadar diskusi seputar data science dan AI.</p>
+        </div>
+        <div class="space-y-3 text-sm">
+          <a href="mailto:faishalmakarim123@gmail.com" class="flex items-center gap-3 text-slate-400 hover:text-white transition-colors group">
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform" style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2)">
+              <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <span class="font-mono text-xs">faishalmakarim123@gmail.com</span>
+          </a>
+          <a href="tel:+6285743871766" class="flex items-center gap-3 text-slate-400 hover:text-white transition-colors group">
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform" style="background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.2)">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <span class="font-mono text-xs">+62 857-4387-1766</span>
+          </a>
+          <a href="https://linkedin.com/in/muhammadfaishalmakarim" target="_blank" class="flex items-center gap-3 text-slate-400 hover:text-white transition-colors group">
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform" style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2)">
+              <svg class="w-4 h-4 text-indigo-400" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </div>
+            <span class="font-mono text-xs">linkedin.com/in/muhammadfaishalmakarim</span>
+          </a>
+          <div class="flex items-center gap-3 text-slate-400">
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:rgba(51,65,85,0.3);border:1px solid rgba(51,65,85,0.4)">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <span class="font-mono text-xs">Surabaya, Jawa Timur, Indonesia</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="lg:col-span-3 rounded-2xl p-6 sm:p-8 relative" style="background:rgba(15,23,42,0.9);border:1px solid rgba(51,65,85,0.5)">
+        <h3 class="text-base font-bold text-white mb-6">Kirim Pesan</h3>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Nama Lengkap</label>
+            <input id="f-name" type="text" placeholder="Masukkan nama Anda..." class="contact-input w-full px-4 py-2.5 rounded-xl text-sm"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Alamat Email</label>
+            <input id="f-email" type="email" placeholder="nama@email.com" class="contact-input w-full px-4 py-2.5 rounded-xl text-sm"/>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Pesan</label>
+            <textarea id="f-msg" rows="4" placeholder="Ketik pesan atau diskusi Anda di sini..." class="contact-input w-full px-4 py-2.5 rounded-xl text-sm resize-none"></textarea>
+          </div>
+          <button onclick="submitForm()" class="w-full py-3 rounded-xl font-semibold text-white text-sm btn-primary flex items-center justify-center gap-2">
+            Kirim Pesan
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+          </button>
+        </div>
+        <div id="form-success" class="hidden mt-4 p-4 rounded-xl text-xs flex items-center gap-3 animate-fade-in" style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);color:#34d399">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0 animate-pulse-slow"></span>
+          <span>Terima kasih! Pesan Anda tercatat. Silakan hubungi langsung via email: <strong>faishalmakarim123@gmail.com</strong></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-8 text-center" style="border-top:1px solid rgba(30,41,59,0.5)">
+  <p class="text-xs text-slate-600 font-mono">© 2026 Muhammad Faishal Makarim · Built with ❤️ · All Rights Reserved</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  const m=document.getElementById('mobile-menu');
+  const o=document.getElementById('menu-icon-open');
+  const c=document.getElementById('menu-icon-close');
+  m.classList.toggle('open');
+  o.classList.toggle('hidden');
+  c.classList.toggle('hidden');
+}
+
+function switchTab(tab){
+  const pw=document.getElementById('panel-work');
+  const po=document.getElementById('panel-org');
+  const tw=document.getElementById('tab-work');
+  const to=document.getElementById('tab-org');
+  if(tab==='work'){
+    pw.classList.remove('hidden'); po.classList.add('hidden');
+    tw.classList.add('bg-indigo-600','text-white'); tw.classList.remove('text-slate-400');
+    to.classList.remove('bg-indigo-600','text-white'); to.classList.add('text-slate-400');
+  } else {
+    po.classList.remove('hidden'); pw.classList.add('hidden');
+    to.classList.add('bg-indigo-600','text-white'); to.classList.remove('text-slate-400');
+    tw.classList.remove('bg-indigo-600','text-white'); tw.classList.add('text-slate-400');
+  }
+}
+
+function filterProjects(cat){
+  document.querySelectorAll('.filter-btn').forEach(b=>{
+    if(b.dataset.filter===cat){ b.classList.add('active'); }
+    else { b.classList.remove('active'); }
+  });
+  document.querySelectorAll('.project-card').forEach(c=>{
+    if(cat==='All'||c.dataset.cat===cat){ c.classList.add('visible'); }
+    else { c.classList.remove('visible'); }
+  });
+}
+
+function submitForm(){
+  const name=document.getElementById('f-name').value;
+  const email=document.getElementById('f-email').value;
+  const msg=document.getElementById('f-msg').value;
+  if(!name||!email||!msg){ alert('Mohon isi semua kolom terlebih dahulu.'); return; }
+  document.getElementById('form-success').classList.remove('hidden');
+  document.getElementById('f-name').value='';
+  document.getElementById('f-email').value='';
+  document.getElementById('f-msg').value='';
+  setTimeout(()=>document.getElementById('form-success').classList.add('hidden'),5000);
+}
+
+// Scroll animation observer
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }});
+},{threshold:0.1});
+document.querySelectorAll('section').forEach(s=>{
+  s.style.opacity='0'; s.style.transform='translateY(16px)'; s.style.transition='opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(s);
+});
+document.getElementById('hero').style.opacity='1';
+document.getElementById('hero').style.transform='none';
+</script>
+</body>
+</html>
